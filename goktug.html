@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Kokina</title>
+    <style>
+        :root {
+            --bg-color: #050a07;
+            --stem-color: #1a3318;
+            --leaf-color: #2d5a27;
+            --berry-color: #d62828;
+            --berry-glow: rgba(214, 40, 40, 0.5);
+        }
+
+        body {
+            background-color: var(--bg-color);
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .canvas {
+            position: relative;
+            width: 400px;
+            height: 600px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+        }
+
+        /* Ana Gövde */
+        .kokina-branch {
+            position: relative;
+            width: 6px;
+            height: 0;
+            background: linear-gradient(to top, #0f200e, var(--stem-color));
+            border-radius: 10px;
+            animation: growBranch 2.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        @keyframes growBranch {
+            to { height: 350px; }
+        }
+
+        /* Yaprak Tasarımı */
+        .leaf {
+            position: absolute;
+            width: 50px;
+            height: 25px;
+            background: var(--leaf-color);
+            border-radius: 0 100% 0 100%;
+            opacity: 0;
+            box-shadow: inset 5px -5px 10px rgba(0,0,0,0.3);
+        }
+
+        .leaf::after { /* Yaprak damarı */
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 1px;
+            background: rgba(255,255,255,0.1);
+            top: 50%;
+        }
+
+        .leaf-1 { top: 250px; left: -45px; transform: rotate(-20deg); animation: popLeaf 0.5s 1s forwards; }
+        .leaf-2 { top: 200px; right: -45px; transform: rotate(110deg); animation: popLeaf 0.5s 1.3s forwards; }
+        .leaf-3 { top: 150px; left: -45px; transform: rotate(-10deg); animation: popLeaf 0.5s 1.6s forwards; }
+        .leaf-4 { top: 100px; right: -45px; transform: rotate(100deg); animation: popLeaf 0.5s 1.9s forwards; }
+
+        @keyframes popLeaf {
+            from { opacity: 0; transform: scale(0.5); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* Kokina Meyve Grubu */
+        .berry-cluster {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 80px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            animation: showBerries 1s 2.5s forwards;
+        }
+
+        .berry {
+            width: 18px;
+            height: 18px;
+            background: radial-gradient(circle at 30% 30%, #ff5f5f, var(--berry-color) 70%, #800000);
+            border-radius: 50%;
+            margin: -3px;
+            box-shadow: 0 0 15px var(--berry-glow);
+            position: relative;
+        }
+
+        .berry::before { /* Parlama noktası */
+            content: '';
+            position: absolute;
+            top: 3px;
+            left: 4px;
+            width: 4px;
+            height: 4px;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.6;
+        }
+
+        @keyframes showBerries {
+            from { opacity: 0; transform: translateX(-50%) translateY(20px) scale(0.5); }
+            to { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+        }
+
+        /* Kar Efekti */
+        .snow {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            pointer-events: none;
+            filter: blur(1px);
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(100vh) rotate(360deg); }
+        }
+
+        .title {
+            position: absolute;
+            top: 50px;
+            color: white;
+            letter-spacing: 5px;
+            font-weight: 200;
+            opacity: 0;
+            animation: fadeIn 2s 3s forwards;
+        }
+
+        @keyframes fadeIn { to { opacity: 0.7; } }
+    </style>
+</head>
+<body>
+
+    <div class="title">SENİ ÇOK SEVİYORUM SEVGİLİM </div>
+
+    <div class="canvas">
+        <div class="kokina-branch">
+            <div class="leaf leaf-1"></div>
+            <div class="leaf leaf-2"></div>
+            <div class="leaf leaf-3"></div>
+            <div class="leaf leaf-4"></div>
+            
+            <div class="berry-cluster">
+                <div class="berry"></div><div class="berry"></div><div class="berry"></div>
+                <div class="berry"></div><div class="berry"></div><div class="berry"></div>
+                <div class="berry"></div><div class="berry"></div><div class="berry"></div>
+                <div class="berry"></div><div class="berry"></div><div class="berry"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function createSnow() {
+            const snowContainer = document.body;
+            for (let i = 0; i < 50; i++) {
+                const flake = document.createElement('div');
+                flake.className = 'snow';
+                const size = Math.random() * 4 + 2 + 'px';
+                flake.style.width = size;
+                flake.style.height = size;
+                flake.style.left = Math.random() * 100 + 'vw';
+                flake.style.top = '-' + Math.random() * 20 + 'px';
+                flake.style.opacity = Math.random();
+                flake.style.animationDuration = Math.random() * 3 + 4 + 's';
+                flake.style.animationDelay = Math.random() * 5 + 's';
+                snowContainer.appendChild(flake);
+            }
+        }
+        createSnow();
+    </script>
+</body>
+</html>
